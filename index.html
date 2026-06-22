@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroQR — Premium QR Code Studio</title>
+  <meta name="description" content="Generate beautiful, customized QR codes with custom colors, custom resolutions, and logo overlays in real time.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="logo-icon-wrapper">
+          <i class="fa-solid fa-qrcode logo-icon"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Aero<span>QR</span></h1>
+          <p>Premium QR Code Studio</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-toggle-history" class="btn btn-secondary" title="View Generation History">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>History</span>
+        </button>
+        <button id="theme-toggle" class="btn btn-icon" title="Toggle Light/Dark Mode" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon theme-icon-dark"></i>
+          <i class="fa-solid fa-sun theme-icon-light"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- Left Panel: Configurations -->
+      <section class="panel panel-config">
+        <!-- Input Tabs -->
+        <nav class="tabs-nav" aria-label="QR Code Content Types">
+          <button class="tab-btn active" data-tab="url" id="tab-url">
+            <i class="fa-solid fa-link"></i>
+            <span>Link / Text</span>
+          </button>
+          <button class="tab-btn" data-tab="wifi" id="tab-wifi">
+            <i class="fa-solid fa-wifi"></i>
+            <span>Wi-Fi</span>
+          </button>
+          <button class="tab-btn" data-tab="email" id="tab-email">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email</span>
+          </button>
+          <button class="tab-btn" data-tab="sms" id="tab-sms">
+            <i class="fa-solid fa-comment-sms"></i>
+            <span>SMS / Call</span>
+          </button>
+          <button class="tab-btn" data-tab="vcard" id="tab-vcard">
+            <i class="fa-solid fa-address-card"></i>
+            <span>vCard</span>
+          </button>
+        </nav>
+
+        <!-- Dynamic Inputs -->
+        <div class="config-section inputs-container">
+          <!-- Text/URL Tab -->
+          <div class="tab-content active" id="content-url">
+            <div class="input-group">
+              <label for="input-text-url">URL or Text</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-globe input-icon"></i>
+                <input type="text" id="input-text-url" placeholder="https://example.com" value="https://google.com">
+              </div>
+              <p class="input-help">Enter a website URL or general plain text to convert into a QR code.</p>
+            </div>
+          </div>
+
+          <!-- Wi-Fi Tab -->
+          <div class="tab-content" id="content-wifi">
+            <div class="input-grid">
+              <div class="input-group col-span-2">
+                <label for="wifi-ssid">Network Name (SSID)</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-broadcast-tower input-icon"></i>
+                  <input type="text" id="wifi-ssid" placeholder="My Home Wi-Fi">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="wifi-password">Password</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-key input-icon"></i>
+                  <input type="password" id="wifi-password" placeholder="WPA/WEP Password">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="wifi-security">Security Type</label>
+                <div class="select-wrapper">
+                  <select id="wifi-security">
+                    <option value="WPA" selected>WPA/WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">Unsecured (None)</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down select-icon"></i>
+                </div>
+              </div>
+            </div>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="wifi-hidden">
+                <span class="checkbox-custom"></span>
+                <span>Hidden Network</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Email Tab -->
+          <div class="tab-content" id="content-email">
+            <div class="input-group">
+              <label for="email-recipient">Recipient Email Address</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-at input-icon"></i>
+                <input type="email" id="email-recipient" placeholder="hello@example.com">
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="email-subject">Subject</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-pen-nib input-icon"></i>
+                <input type="text" id="email-subject" placeholder="Inquiry about services">
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="email-body">Message Body</label>
+              <textarea id="email-body" rows="3" placeholder="Write your email draft here..."></textarea>
+            </div>
+          </div>
+
+          <!-- SMS / Call Tab -->
+          <div class="tab-content" id="content-sms">
+            <div class="radio-tab-toggle">
+              <button class="sub-tab-btn active" id="sub-tab-sms" data-mode="sms">SMS Message</button>
+              <button class="sub-tab-btn" id="sub-tab-phone" data-mode="phone">Phone Number Only</button>
+            </div>
+            
+            <div class="input-group">
+              <label for="sms-phone">Phone Number</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" id="sms-phone" placeholder="+1 (555) 019-2834">
+              </div>
+            </div>
+            <div class="input-group" id="group-sms-message">
+              <label for="sms-message">Message Text</label>
+              <textarea id="sms-message" rows="3" placeholder="Enter your text message content..."></textarea>
+            </div>
+          </div>
+
+          <!-- vCard Tab -->
+          <div class="tab-content" id="content-vcard">
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="vcard-fn">First Name</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-user input-icon"></i>
+                  <input type="text" id="vcard-fn" placeholder="Jane">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="vcard-ln">Last Name</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-user input-icon"></i>
+                  <input type="text" id="vcard-ln" placeholder="Doe">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="vcard-phone">Mobile Phone</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-mobile-screen input-icon"></i>
+                  <input type="tel" id="vcard-phone" placeholder="+1 (555) 123-4567">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="vcard-email">Work Email</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-envelope input-icon"></i>
+                  <input type="email" id="vcard-email" placeholder="jane.doe@work.com">
+                </div>
+              </div>
+              <div class="input-group col-span-2">
+                <label for="vcard-org">Company / Organization</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-building input-icon"></i>
+                  <input type="text" id="vcard-org" placeholder="Acme Technologies Inc.">
+                </div>
+              </div>
+              <div class="input-group col-span-2">
+                <label for="vcard-title">Job Title</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-briefcase input-icon"></i>
+                  <input type="text" id="vcard-title" placeholder="Lead Product Designer">
+                </div>
+              </div>
+              <div class="input-group col-span-2">
+                <label for="vcard-address">Street Address</label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-map-pin input-icon"></i>
+                  <input type="text" id="vcard-address" placeholder="123 Tech Boulevard, Suite 400">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="vcard-city">City / State</label>
+                <input type="text" id="vcard-city" placeholder="San Francisco, CA">
+              </div>
+              <div class="input-group">
+                <label for="vcard-url">Website URL</label>
+                <input type="text" id="vcard-url" placeholder="https://acme.com">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customizations Accordion -->
+        <div class="accordion">
+          <!-- Design & Colors -->
+          <div class="accordion-item expanded" id="accordion-design">
+            <button class="accordion-header" aria-expanded="true">
+              <span><i class="fa-solid fa-palette"></i> Colors & Presets</span>
+              <i class="fa-solid fa-chevron-up chevron-icon"></i>
+            </button>
+            <div class="accordion-content">
+              <!-- Color presets -->
+              <div class="presets-section">
+                <label>Theme Presets</label>
+                <div class="color-presets" id="presets-container">
+                  <button class="preset-btn active" data-fg="#000000" data-bg="#ffffff" title="Classic Black & White">
+                    <span style="background: linear-gradient(135deg, #000 50%, #fff 50%)"></span>
+                  </button>
+                  <button class="preset-btn" data-fg="#3b82f6" data-bg="#ffffff" title="Ocean Breeze">
+                    <span style="background: linear-gradient(135deg, #3b82f6 50%, #ffffff 50%)"></span>
+                  </button>
+                  <button class="preset-btn" data-fg="#10b981" data-bg="#ffffff" title="Forest Fresh">
+                    <span style="background: linear-gradient(135deg, #10b981 50%, #ffffff 50%)"></span>
+                  </button>
+                  <button class="preset-btn" data-fg="#ec4899" data-bg="#ffffff" title="Neon Punch">
+                    <span style="background: linear-gradient(135deg, #ec4899 50%, #ffffff 50%)"></span>
+                  </button>
+                  <button class="preset-btn" data-fg="#8b5cf6" data-bg="#111827" title="Cyberpunk Midnight">
+                    <span style="background: linear-gradient(135deg, #8b5cf6 50%, #111827 50%)"></span>
+                  </button>
+                  <button class="preset-btn" data-fg="#f59e0b" data-bg="#1c1917" title="Warm Amber">
+                    <span style="background: linear-gradient(135deg, #f59e0b 50%, #1c1917 50%)"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Custom Pickers -->
+              <div class="color-pickers-grid">
+                <div class="input-group">
+                  <label for="color-foreground">Foreground Color</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="color-foreground" value="#000000">
+                    <span class="color-hex-label" id="lbl-fg-color">#000000</span>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="color-background">Background Color</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="color-background" value="#ffffff">
+                    <span class="color-hex-label" id="lbl-bg-color">#ffffff</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="transparent-bg">
+                  <span class="checkbox-custom"></span>
+                  <span>Transparent Background</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size & Resolution -->
+          <div class="accordion-item" id="accordion-size">
+            <button class="accordion-header" aria-expanded="false">
+              <span><i class="fa-solid fa-maximize"></i> Size & Margin</span>
+              <i class="fa-solid fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="qr-size">QR Code Resolution</label>
+                  <span class="slider-val" id="val-qr-size">400 × 400 px</span>
+                </div>
+                <input type="range" id="qr-size" min="128" max="1024" step="32" value="400">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="qr-margin">Margin Size</label>
+                  <span class="slider-val" id="val-qr-margin">4 (Medium)</span>
+                </div>
+                <input type="range" id="qr-margin" min="0" max="12" step="1" value="4">
+              </div>
+
+              <div class="input-group">
+                <label for="qr-ecc">Error Correction Level</label>
+                <div class="select-wrapper">
+                  <select id="qr-ecc">
+                    <option value="L">L — Low (7% recovery)</option>
+                    <option value="M" selected>M — Medium (15% recovery)</option>
+                    <option value="Q">Q — Quartile (25% recovery)</option>
+                    <option value="H">H — High (30% recovery)</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down select-icon"></i>
+                </div>
+                <p class="input-help">Higher recovery rates allow the QR code to stay readable even when dirty, damaged, or obscured by a logo overlay.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logo Upload -->
+          <div class="accordion-item" id="accordion-logo">
+            <button class="accordion-header" aria-expanded="false">
+              <span><i class="fa-solid fa-image"></i> Brand Logo Overlay</span>
+              <i class="fa-solid fa-chevron-down chevron-icon"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="logo-upload-area" id="logo-dropzone">
+                <input type="file" id="logo-input" accept="image/png, image/jpeg" style="display: none;">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <p class="upload-title">Drag & drop logo here</p>
+                <p class="upload-subtitle">Supports PNG or JPEG (Max 2MB)</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-select-file">Browse File</button>
+              </div>
+              <div class="logo-preview-badge hidden" id="logo-preview-container">
+                <div class="preview-thumbnail">
+                  <img id="logo-img-preview" src="" alt="Uploaded Logo Thumbnail">
+                </div>
+                <div class="preview-details">
+                  <span class="preview-filename" id="logo-filename">logo.png</span>
+                  <span class="preview-help">High ECC enabled automatically</span>
+                </div>
+                <button class="btn btn-icon btn-danger btn-sm" id="btn-remove-logo" title="Remove logo">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Preview & Downloads -->
+      <section class="panel panel-preview">
+        <div class="preview-card">
+          <div class="preview-status" id="preview-loading">
+            <div class="spinner"></div>
+            <span>Generating QR Code...</span>
+          </div>
+          
+          <div class="qr-canvas-wrapper" id="qr-output-container">
+            <canvas id="qr-canvas"></canvas>
+            <div class="placeholder-overlay hidden" id="canvas-placeholder">
+              <i class="fa-solid fa-qrcode placeholder-icon"></i>
+              <p>Type text or details to generate</p>
+            </div>
+          </div>
+          
+          <div class="preview-tagline">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Real-time local generation. No data leaves your machine.</span>
+          </div>
+        </div>
+
+        <!-- Action Panel -->
+        <div class="actions-panel">
+          <div class="download-button-group">
+            <button id="btn-download" class="btn btn-primary">
+              <i class="fa-solid fa-download"></i>
+              <span>Download PNG</span>
+            </button>
+            <div class="dropdown-wrapper">
+              <button id="btn-download-dropdown" class="btn btn-primary btn-dropdown-toggle" title="More download formats">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu" id="download-dropdown-menu">
+                <button class="dropdown-item" id="dl-png"><i class="fa-solid fa-image"></i> Download PNG (.png)</button>
+                <button class="dropdown-item" id="dl-jpeg"><i class="fa-solid fa-file-image"></i> Download JPEG (.jpg)</button>
+                <button class="dropdown-item" id="dl-svg"><i class="fa-solid fa-code"></i> Download SVG (.svg)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="secondary-actions">
+            <button id="btn-copy" class="btn btn-secondary flex-1">
+              <i class="fa-solid fa-copy"></i>
+              <span>Copy</span>
+            </button>
+            <button id="btn-print" class="btn btn-secondary">
+              <i class="fa-solid fa-print"></i>
+              <span>Print</span>
+            </button>
+            <button id="btn-share" class="btn btn-secondary" title="Share QR Code">
+              <i class="fa-solid fa-share-nodes"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- History Drawer -->
+  <aside class="drawer" id="history-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <h2>Generation History</h2>
+      </div>
+      <button id="btn-close-history" class="btn btn-icon" title="Close Drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="drawer-content">
+      <div class="history-empty" id="history-empty-state">
+        <i class="fa-solid fa-folder-open"></i>
+        <h3>No history yet</h3>
+        <p>Your generated QR codes will appear here so you can easily reload or re-download them.</p>
+      </div>
+      <ul class="history-list" id="history-items-list">
+        <!-- History Items loaded dynamically -->
+      </ul>
+    </div>
+    <div class="drawer-footer hidden" id="history-footer">
+      <button class="btn btn-danger btn-block" id="btn-clear-history">
+        <i class="fa-solid fa-trash-can"></i>
+        <span>Clear All History</span>
+      </button>
+    </div>
+  </aside>
+  <div class="drawer-overlay" id="history-drawer-overlay"></div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Client-side QRCode Generator Library -->
+  <script src="qrcode.min.js"></script>
+  
+  <!-- Main Script -->
+  <script src="app.js"></script>
+</body>
+</html>
